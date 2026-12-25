@@ -1,0 +1,57 @@
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin: 2rem auto;
+}
+
+#strings {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#json .wrap,
+#json .wrap .value,
+#json .wrap a.value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575px) {
+  main {
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+  }
+
+  #json,
+  #json .my,
+  #json p,
+  #json .value,
+  #json a.value {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+a:focus-visible {
+  outline: 2px solid $color_hover;
+  outline-offset: 2px;
+}

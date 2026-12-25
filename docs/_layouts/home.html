@@ -82,6 +82,36 @@ layout: default
     {% endif -%}
     {%- endfor -%}
     ]
+    {%- elsif pair.projects -%}
+    {{ quote_key }}<span class="key" id="projects">{{ pair.key }}</span>{{ quote_key }}: [
+    {% for project in site.data.projects -%}
+    <div class="ms wrap">
+      {
+      {% for field in project -%}
+      {% assign field_key = field[0] -%}
+      {% assign field_value = field[1] -%}
+      {% assign field_prefix_https = field_value | slice: 0, 8 -%}
+      {% assign field_prefix_http = field_value | slice: 0, 7 -%}
+      {% assign field_prefix_mailto = field_value | slice: 0, 7 -%}
+      <p class="ms">
+        {{ quote_key }}<span class="key">{{ field_key }}</span>{{ quote_key }}:
+        {%- if field_prefix_https == 'https://' or field_prefix_http == 'http://' or field_prefix_mailto == 'mailto:' %}
+        {{ quote_value }}<a class="value" href="{{ field_value | relative_url }}" target="{{ tab }}">{{ field_value }}</a>{{ quote_value }}
+        {%- else %}
+        {{ quote_value }}<span class="value">{{ field_value }}</span>{{ quote_value }}
+        {%- endif -%}
+        {%- unless forloop.last -%}
+        {{ comma }}
+        {%- endunless %}
+      </p>
+      {%- endfor %}
+      }
+      {%- unless forloop.last -%}
+      {{ comma }}
+      {%- endunless %}
+    </div>
+    {%- endfor -%}
+    ]
     {%- elsif pair.url -%}
     {{ quote_key }}<span class="key">{{ pair.key }}</span>{{ quote_key }}:
     {{ quote_value }}<a class="value" href="{{ pair.url | relative_url }}" target="{{ tab }}">{{ pair.value }}</a>{{ quote_value }}
