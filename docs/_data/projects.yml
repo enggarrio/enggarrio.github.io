@@ -1,0 +1,10 @@
+# Add a project by appending another item to this list.
+# Fields are rendered in order as JSON keys. Values that start with
+# http://, https://, or mailto: become links.
+- name: Redprobe
+  tagline: Autonomous AI pentesting you can actually trust.
+  description: Open-source, MIT-licensed AI pentesting tool with a Go CLI engine and a web app, for agencies and enterprise security teams.
+  role: Solo founder
+  license: MIT
+  url: https://redprobe.tech
+  source: https://github.com/redprobetech/redprobe

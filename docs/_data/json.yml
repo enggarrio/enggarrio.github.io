@@ -18,6 +18,8 @@
       url: https://www.linkedin.com/in/enggarrio/
     - value: GitHub
       url: https://github.com/enggarrio
+- key: Projects
+  projects: true
 - key: Theme_Source
   value: piazzai/hacked-jekyll
   url: https://github.com/piazzai/hacked-jekyll
